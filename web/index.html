@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#9ea52a" />
+  <title>TRIBU NOLA / NJD SE-1 0.8</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="machine">
+    <header class="topline panel">
+      <div>
+        <div class="brand" aria-label="TRIBU NOLA"><span class="brand-solid">TRIBU</span><span class="brand-outline">NOLA</span></div>
+        <div class="sub">QUICK RIDDIM COMPUTER / NJD 0.8</div>
+      </div>
+      <div class="registers">
+        <label>CLK <input id="bpm" type="number" min="30" max="240" step="0.1" value="82"></label>
+        <label>SWG <input id="swing" type="number" min="0.50" max="0.75" step="0.01" value="0.50"></label>
+        <span id="barReadout">BAR 001:01</span>
+        <span id="runState">HALT</span>
+      </div>
+    </header>
+
+    <section class="transport panel">
+      <button id="playBtn" class="key key-primary">▶ PLAY</button>
+      <button id="stopBtn" class="key">■ STOP</button>
+      <button id="resetBtn" class="key">↺ RESET</button>
+      <button id="fillBtn" class="key">FILL</button>
+      <span class="status" id="audioState">AUDIO: IDLE</span>
+    </section>
+
+    <section class="runner panel">
+      <div class="runner-head">
+        <span>MULTITRACK RUNNER</span>
+        <div class="runner-head-tools">
+          <button id="runnerSteps" class="key mini-key mode-key active">STEPS</button>
+          <button id="runnerSong" class="key mini-key mode-key">SONG</button>
+          <span>STEP <b id="globalStep">00</b></span>
+        </div>
+      </div>
+      <div id="trackRows" class="track-rows"></div>
+    </section>
+
+    <section class="composer panel">
+      <div class="tabs" id="trackTabs"></div>
+
+      <section class="arranger-strip">
+        <div class="arranger-head">
+          <span id="arrangeTitle">ARRANGEMENT / TRACK 01</span>
+          <div>
+            <button id="addCell" class="key mini-key">+ CELL</button>
+            <button id="dupCell" class="key mini-key">DUP</button>
+            <button id="cellLeft" class="key mini-key">←</button>
+            <button id="cellRight" class="key mini-key">→</button>
+            <button id="deleteCell" class="key mini-key">DEL</button>
+          </div>
+        </div>
+        <div id="cellStrip" class="cell-strip"></div>
+      </section>
+
+      <div class="editor-grid">
+        <aside class="instrument-panel">
+          <div class="readout" id="trackTitle">01 / MT40 BASS / CELL A</div>
+
+          <label>TRACK NAME<input id="trackName" type="text"></label>
+          <label>PLAYER
+            <select id="trackPlayer">
+              <option value="mt40-bass">MT40 BASS</option>
+              <option value="njd-se1">NJD SE-1 DUB SIREN</option>
+              <option value="mt40-kick">MT40 KICK</option>
+              <option value="mt40-snare">MT40 SNARE</option>
+              <option value="mt40-hat">MT40 CLOSED HAT</option>
+              <option value="mt40-openhat">MT40 OPEN HAT</option>
+              <option value="mt40-clave">MT40 CLAVE</option>
+              <option value="sample">SAMPLE PLACEHOLDER</option>
+            </select>
+          </label>
+          <label>CELL<input id="cellName" type="text" maxlength="12" value="A"></label>
+          <label>STEPS<input id="trackLength" type="number" min="1" max="128" step="1" value="16"></label>
+          <label>REPEAT<input id="cellRepeat" type="number" min="1" max="64" step="1" value="1"></label>
+          <label>OUTPUT
+            <select id="trackOutput">
+              <option value="device">DEVICE MIX</option>
+              <option value="1">OUT 1</option><option value="2">OUT 2</option><option value="3">OUT 3</option><option value="4">OUT 4</option>
+              <option value="5">OUT 5</option><option value="6">OUT 6</option><option value="7">OUT 7</option><option value="8">OUT 8</option>
+            </select>
+          </label>
+          <label>VOLUME<input id="trackVolume" type="range" min="0" max="1" step="0.01" value="0.85"></label>
+          <label>TRACK SWING<input id="trackSwing" type="number" min="0.50" max="0.75" step="0.01" placeholder="GLOBAL"></label>
+          <label id="baseNoteWrap">BASE NOTE<input id="baseNote" type="number" min="24" max="84" value="50"></label>
+
+          <section id="bassSynthPanel" class="module-panel panel--voice synth-panel" hidden>
+            <div class="module-head synth-head">
+              <span>MT40 BASS / VOICE PATCH</span>
+              <div>
+                <button id="bassTest" class="key mini-key" type="button">TEST NOTE</button>
+                <button id="bassReset" class="key mini-key" type="button">RESET</button>
+              </div>
+            </div>
+            <label>OSC
+              <select id="bassWaveform">
+                <option value="square">SQUARE</option>
+                <option value="sawtooth">SAW</option>
+                <option value="triangle">TRIANGLE</option>
+                <option value="sine">SINE</option>
+              </select>
+            </label>
+            <label class="param-line"><span>FILTER <output id="bassCutoffValue">900 HZ</output></span><input id="bassCutoff" type="range" min="120" max="5000" step="10" value="900"></label>
+            <label class="param-line"><span>RESO <output id="bassResonanceValue">0.7</output></span><input id="bassResonance" type="range" min="0" max="20" step="0.1" value="0.7"></label>
+            <label class="param-line"><span>ATTACK <output id="bassAttackValue">5 MS</output></span><input id="bassAttack" type="range" min="0.001" max="0.25" step="0.001" value="0.005"></label>
+            <label class="param-line"><span>DECAY <output id="bassDecayValue">150 MS</output></span><input id="bassDecay" type="range" min="0.02" max="1.2" step="0.01" value="0.15"></label>
+            <label class="param-line"><span>VOICE LEVEL <output id="bassLevelValue">0.26</output></span><input id="bassLevel" type="range" min="0.05" max="0.8" step="0.01" value="0.26"></label>
+            <label class="param-line"><span>DETUNE <output id="bassDetuneValue">0 CT</output></span><input id="bassDetune" type="range" min="-100" max="100" step="1" value="0"></label>
+            <div class="small-help">Each trigger instantiates a new WebAudio voice from the current patch. Slider moves affect the next scheduled notes.</div>
+          </section>
+
+          <section id="njdSirenPanel" class="module-panel panel--siren siren-panel" hidden>
+            <div class="module-head siren-head">
+              <span>NJD SE-1 / DUB SIREN</span>
+              <div>
+                <button id="njdTest" class="key mini-key" type="button">TEST SIREN</button>
+                <button id="njdReset" class="key mini-key" type="button">RESET</button>
+              </div>
+            </div>
+            <div id="njdReadout" class="siren-readout">BASE 2 / MODE 1 / BEAT 2</div>
+            <div class="siren-control-row">
+              <span>BASE</span>
+              <div id="njdBase" class="siren-segment" role="group" aria-label="NJD base">
+                <button type="button" class="key" data-value="1">1</button><button type="button" class="key" data-value="2">2</button><button type="button" class="key" data-value="3">3</button><button type="button" class="key" data-value="4">4</button>
+              </div>
+            </div>
+            <div class="siren-control-row">
+              <span>MODE</span>
+              <div id="njdMode" class="siren-segment" role="group" aria-label="NJD mode">
+                <button type="button" class="key" data-value="1">1</button><button type="button" class="key" data-value="2">2</button><button type="button" class="key" data-value="3">3</button>
+              </div>
+            </div>
+            <div class="siren-control-row">
+              <span>BEAT</span>
+              <div id="njdBeat" class="siren-segment" role="group" aria-label="NJD beat">
+                <button type="button" class="key" data-value="1">1</button><button type="button" class="key" data-value="2">2</button><button type="button" class="key" data-value="3">3</button><button type="button" class="key" data-value="4">4</button>
+              </div>
+            </div>
+            <div class="small-help">STEP ON triggers the dry siren. GATE sets the intervention length; VELOCITY sets intensity; OFFSET and SWING use the normal Nola scheduler. Track FX remain external inserts.</div>
+          </section>
+
+          <div class="small-help">Each track is a chain of cells. Cells can use different step counts and repeats. Click a cell above to edit it.</div>
+        </aside>
+
+        <div>
+          <div class="step-toolbar">
+            <button id="clearTrack" class="key">CLEAR CELL</button>
+            <button id="rotateLeft" class="key">← ROTATE</button>
+            <button id="rotateRight" class="key">ROTATE →</button>
+            <span id="selectedInfo">SEL --</span>
+          </div>
+
+          <section id="stepInspector" class="step-inspector" hidden>
+            <div class="step-inspector-head">
+              <span id="stepEditTitle">STEP --</span>
+              <span id="stepTimingReadout">GRID</span>
+            </div>
+            <label id="stepNoteWrap">NOTE
+              <input id="stepNote" type="number" min="0" max="127" step="1">
+            </label>
+            <label>VELOCITY
+              <div class="compact-control">
+                <button id="velocityDown" type="button" class="key mini-key">−</button>
+                <input id="stepVelocity" type="range" min="1" max="127" step="1">
+                <output id="stepVelocityValue">100</output>
+                <button id="velocityUp" type="button" class="key mini-key">+</button>
+              </div>
+            </label>
+            <label>GATE / STEPS
+              <div class="compact-control numeric">
+                <button id="gateDown" type="button" class="key mini-key">−</button>
+                <input id="stepGate" type="number" min="1" max="128" step="1">
+                <button id="gateUp" type="button" class="key mini-key">+</button>
+              </div>
+            </label>
+            <label>OFFSET / STEP
+              <div class="compact-control offset-control">
+                <button id="offsetEarly" type="button" class="key mini-key">←</button>
+                <input id="stepOffset" type="range" min="-0.24" max="0.24" step="0.01">
+                <output id="stepOffsetValue">0.00</output>
+                <button id="offsetZero" type="button" class="key mini-key">0</button>
+                <button id="offsetLate" type="button" class="key mini-key">→</button>
+              </div>
+            </label>
+            <label id="stepLegatoWrap" class="legato-control">LEGATO
+              <input id="stepLegato" type="checkbox">
+            </label>
+          </section>
+
+          <div id="stepGrid" class="step-grid" tabindex="0"></div>
+        </div>
+      </div>
+
+      <section id="fxArea" class="fx-area module-panel panel--fx" hidden>
+        <div class="module-head fx-area-head">
+          <span id="fxTitle">TRACK FX</span>
+          <div>
+            <select id="addFxType" aria-label="Effect type">
+              <option value="gain">GAIN</option>
+              <option value="distortion">DISTORTION</option>
+              <option value="reverb">REVERB</option>
+            </select>
+            <button id="addFxBtn" class="key mini-key" type="button">+ ADD EFFECT</button>
+            <button id="resetFxBtn" class="key mini-key" type="button">RESET FX</button>
+            <button id="closeFxBtn" class="key mini-key" type="button">CLOSE</button>
+          </div>
+        </div>
+        <div class="fx-signal">PLAYER → <span id="fxChainLabel">DRY</span> → TRACK VOLUME → OUTPUT</div>
+        <div id="fxList" class="fx-list"></div>
+      </section>
+    </section>
+
+    <section class="json-panel panel">
+      <div class="json-head">
+        <span>JSON AUTHORING MEMORY</span>
+        <div>
+          <button id="applyJson" class="key">APPLY JSON</button>
+          <button id="copyJson" class="key">COPY</button>
+          <button id="downloadJson" class="key">SAVE</button>
+          <label class="key file-key">LOAD<input id="loadJson" type="file" accept="application/json,.json"></label>
+        </div>
+      </div>
+      <textarea id="jsonEditor" spellcheck="false"></textarea>
+    </section>
+
+    <footer class="footer panel">
+      <span>NOLA/0.8 LOCAL PLAYER / NJD SE-1</span>
+      <span id="footerMsg">READY_</span>
+    </footer>
+  </main>
+  <script src="nola-fx.js"></script>
+  <script src="nola-njd.js"></script>
+  <script src="nola-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

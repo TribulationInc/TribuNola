@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-23",
+  "version": "0.8-public-synthetic",
+  "reference": "local snapshot, no Git history supplied",
+  "files": {
+    ".gitignore": "82730f30dc5dbfecd0f8a8d577ed5d1f6d43ef98472cba3a0b9193d21b45dc58",
+    "go.mod": "1f2a9f578575ccef9262c3f3b1237132cc1782cab2bfb6e70c725faa91186b15",
+    "LICENSE": "bcbdf25e37fcc621a11b473a898b33a0e4be48e374bd3ad3553798b663c6cb60",
+    "main.go": "d07d3455cc0ac36ef584b027d31f599098e223460b3a5552c7ab34b3560d1e6a",
+    "README.md": "2a86b7867ed6d549ec3c1ba88e051b021477e514e8bed3ec8d5030dfb55bae29",
+    "RELEASE-NOTES.md": "ab9dfc06f3546d9ad30e65df79395f39e75ea11098515ceef78654388bdb7ada",
+    "run-termux.sh": "cc2d3fed85bc62a663f6cb15975eeaac31e913d17623e271cb0438461910d872",
+    "tests/nola-core.test.js": "a2af355b62140e5f82d64599ce2acc0b803f5aca1f767a7ca884532b185a0584",
+    "tests/nola-fx.test.js": "5750ed2159e22099fb65dbcd701bdec760510f5f161f41c14f13c29f5b7dd244",
+    "tests/nola-njd.test.js": "79d977424985d7a175156cca22088f1eb951c79f5f72dcc0e992783670a03f8e",
+    "web/app.js": "28f7befd08c2acffd0b903ff6c166eaa0d99a87be7505d60e623d067de1cbedf",
+    "web/index.html": "864148ac3d8544d8187c2a8eb4815461a07f5f3259ea7f6baf3176a022804649",
+    "web/nola-core.js": "9e78e7c570743e5f78785574c02c674bb4b0e26087f9c54e92e76728384594ac",
+    "web/nola-fx.js": "c13bdc397dc91bc254fcc0c485846101a4512e1ec5277bcb453762ee1e38a05d",
+    "web/nola-njd.js": "3a04a38d7f41de6b32415eb546b8f05dc4fd45ffa7ec0bf939823fb2112aeaf2",
+    "web/style.css": "84d5b5c363759f159d07f1f17947a17c929b9467b817ababce191a38121081f2"
+  }
+}
